@@ -120,6 +120,8 @@ with tab1:
         with right:
             st.write("**Score from each model (0 to 1)**")
             parts = res["scores"][["xgb", "nn", "ae", "iso", "nlp"]].astype(float)
+            parts.index = ["XGBoost", "Neural net", "Autoencoder",
+                           "Isolation Forest", "Text model"]
             st.bar_chart(parts)
 
 # ---------- tab 2 ----------
